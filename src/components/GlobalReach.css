@@ -1,0 +1,143 @@
+/* GlobalReach.css - Mirroring rightwaysindia.com map section */
+
+.global-reach-section {
+  position: relative;
+  background-color: #f8f9fc;
+  padding: 100px 0;
+}
+
+.rw-map-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 60px auto 0;
+  aspect-ratio: 1000 / 500; /* Matching SVG viewBox ratio */
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Background World Map */
+.rw-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures Map fills container exactly like reference */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* SVG Connection Routes */
+.rw-routes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* The curved dashed paths mimicking the reference */
+.rw-route {
+  fill: none;
+  stroke: #683c61;
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+  opacity: 0.6;
+  animation: routeDash 30s linear infinite;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+/* Map Markers (Dots) */
+.rw-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: #602f57;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  box-shadow: 0 0 0 0 rgba(96, 47, 87, 0.7);
+  animation: markerPulse 2s infinite;
+}
+
+/* Origin specific tweaks if needed */
+.rw-india {
+  width: 20px;
+  height: 20px;
+  background-color: #683c61;
+  z-index: 25;
+}
+
+@keyframes markerPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0 0 0 0 rgba(96, 47, 87, 0.7);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 0 12px rgba(96, 47, 87, 0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    box-shadow: 0 0 0 0 rgba(96, 47, 87, 0);
+  }
+}
+
+/* Country Labels */
+.rw-label {
+  position: absolute;
+  background: #ffffff;
+  color: #000000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transform: translateX(-50%);
+  z-index: 30;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.rw-label-india {
+  background: #683c61;
+  color: #ffffff;
+}
+
+/* Responsive Overrides */
+@media (max-width: 991px) {
+  .rw-map-wrap {
+    border-radius: 12px;
+    height: 400px;
+    aspect-ratio: auto;
+  }
+  .rw-map-img {
+    object-position: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .rw-map-wrap {
+    height: 300px;
+  }
+  .rw-label {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+  .rw-marker {
+    width: 12px;
+    height: 12px;
+  }
+  .rw-india {
+    width: 16px;
+    height: 16px;
+  }
+}

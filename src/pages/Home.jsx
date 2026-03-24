@@ -1,4 +1,5 @@
 import AirplaneAnimation from '../components/AirplaneAnimation';
+import GlobalReach from '../components/GlobalReach';
 import './Home.css';
 import { siteData } from '../data/siteData';
 import { motion, useInView } from 'framer-motion';
@@ -232,6 +233,7 @@ export default function Home() {
         </div>
       </section>
 
+      <GlobalReach />
       {/* Preferred Nations */}
       <section className="nations-section section-padding">
          <div className="container">
